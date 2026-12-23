@@ -1,0 +1,6 @@
+const $=i=>document.getElementById(i),h=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');let cat=decodeURIComponent(location.hash.slice(1))||'All',max=60;
+const names=['All',...[...new Set(CMDS.map(c=>c[0]))].sort()];
+function draw(){if(!names.includes(cat))cat='All';const q=$('q').value.toLowerCase().replace(/^!/,'').trim();const r=CMDS.filter(c=>(cat=='All'||c[0]==cat)&&(c[1]+' '+c[2]+' '+c[4]).toLowerCase().includes(q));
+$('cats').innerHTML=names.map(n=>`<button class="${n==cat?'on':''}">${n}</button>`).join('');$('n').textContent=r.length?r.length+' commands':'No commands match. Try a shorter word or choose All.';
+$('list').innerHTML=r.slice(0,max).map(c=>`<div class="card"><div class="cmd"><code>${h(c[1])}</code><button data-copy>Copy</button></div><p>${h(c[2])}</p><div class="meta"><span>${c[0]}</span><span>Permission: ${c[3]}</span></div>${c[4]?`<div class="meta">Aliases: ${h(c[4])}</div>`:''}</div>`).join('');$('more').hidden=r.length<=max}
+$('q').oninput=()=>{max=60;draw()};$('cats').onclick=e=>{if(e.target.tagName=='BUTTON'){cat=e.target.textContent;max=60;history.replaceState(0,'','#'+cat);draw()}};$('more').onclick=()=>{max+=60;draw()};draw();

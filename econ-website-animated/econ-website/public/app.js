@@ -1,0 +1,3 @@
+const nv=document.querySelector('nav');document.getElementById('mb').onclick=()=>nv.classList.toggle('open');
+async function copy(t,b){try{await navigator.clipboard.writeText(t);b.dataset.t??=b.textContent;b.textContent='Copied';setTimeout(()=>b.textContent=b.dataset.t,1500)}catch{b.textContent='Select and copy'}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-copy],[data-all]');if(!b)return;copy(b.hasAttribute('data-all')?[...b.closest('.block').querySelectorAll('.cmd code')].map(x=>x.textContent).join('\n'):b.previousElementSibling.textContent,b)});

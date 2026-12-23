@@ -1,0 +1,18 @@
+@view-transition{navigation:auto}
+body:before{content:"";position:fixed;inset:-48px;z-index:-1;background:linear-gradient(#ffffff0b 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,#ffffff0b 1px,transparent 1px) 0 0/48px 48px;animation:grid 8s linear infinite}
+@keyframes grid{to{transform:translate(48px,48px)}}
+body:after{content:"";position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px;border-radius:50%;pointer-events:none;z-index:-1;background:radial-gradient(#ffffff17,transparent 65%);transform:translate(var(--cx,50vw),var(--cy,20vh));transition:transform .25s ease-out}
+#bar{position:fixed;left:0;top:0;height:2px;width:100%;background:#fff;transform-origin:left;transform:scaleX(0);z-index:9}
+h1{background:linear-gradient(100deg,#fff 40%,#777 50%,#fff 60%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{from{background-position:100% 0}to{background-position:-150% 0}}
+nav{position:relative}nav .on{text-decoration:none}#pill{position:absolute;height:2px;background:#fff;transition:.35s cubic-bezier(.3,1.4,.5,1);pointer-events:none}
+.card,.cmd,.panel{position:relative}.card{transition:transform .3s,border-color .3s,box-shadow .3s,opacity .6s,translate .6s;background:radial-gradient(260px at var(--x,-300px) var(--y,-300px),#ffffff1f,transparent),#111114}
+.card:hover{transform:translateY(-8px) scale(1.025);box-shadow:0 14px 40px #ffffff1a}
+.grid.three{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}.three .card{padding:34px 24px}
+.cmd{transition:.25s}.cmd:hover{transform:translateX(8px);border-color:#888}
+.btn{position:relative;overflow:hidden}.btn:after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,#8886,transparent);transition:left .5s}.btn:hover:after{left:130%}
+.hero .panel{animation:float 6s ease-in-out infinite;box-shadow:0 0 60px #ffffff12}@keyframes float{50%{transform:translateY(-12px)}}
+.brand img{transition:rotate .6s}.brand:hover img{rotate:360deg}
+.hide{opacity:0;translate:0 30px}
+@media(max-width:900px){#pill{display:none}nav .on{text-decoration:underline}}
+@media(prefers-reduced-motion:reduce){body:before,body:after{animation:none;transition:none}.hide{opacity:1;translate:none}}
